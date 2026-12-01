@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban-Board - Labor 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="logo/HochschuleEsslingen.png" alt="Logo Hochschule Esslingen" class="logo">
+            <div>
+                <h1>Kanban-Board</h1>
+                <p class="meta">Ahmad Alhelal | SWB | ahalit01</p>
+            </div>
+        </div>
+        <div class="connection-box" aria-live="polite">
+            <span id="status-dot" class="dot disconnected"></span>
+            <span id="connection-status">Verbindung wird aufgebaut...</span>
+            <span class="separator">·</span>
+            <span id="online-count">0 online</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <form id="create-form" class="create-form" novalidate>
+            <label for="task-input" class="form-label">Neue Aufgabe</label>
+            <input
+                type="text"
+                id="task-input"
+                name="title"
+                placeholder="z. B. Protokoll testen"
+                maxlength="120"
+                autocomplete="off"
+            >
+            <button type="submit" id="create-btn" class="btn btn-primary">Anlegen</button>
+        </form>
+
+        <div id="feedback-banner" class="feedback-banner hidden" role="alert"></div>
+
+        <section class="board" aria-label="Kanban-Spalten">
+            <article class="column" data-column-box="todo">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span class="count-badge" data-count="todo">0</span>
+                </div>
+                <div class="karten" data-spalte="todo"></div>
+            </article>
+
+            <article class="column" data-column-box="doing">
+                <div class="column-header">
+                    <h2>In Progress</h2>
+                    <span class="count-badge" data-count="doing">0</span>
+                </div>
+                <div class="karten" data-spalte="doing"></div>
+            </article>
+
+            <article class="column" data-column-box="done">
+                <div class="column-header">
+                    <h2>Done</h2>
+                    <span class="count-badge" data-count="done">0</span>
+                </div>
+                <div class="karten" data-spalte="done"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
